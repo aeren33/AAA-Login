@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AAA</title> 
+        <link rel="stylesheet" href="AAA.css"> 
+        <script src="https://kit.fontawesome.com/b2b760208b.js" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <div class="main">
+            <div class="a">
+                <div class="A">
+                    <div class="B">
+                        <div class="face top">1</div>
+                        <div class="face front">2</div>
+                        <div class="face bottom">3</div>
+                        <div class="face back">4</div>
+                        <div class="face left">5</div>
+                        <div class="face right">6</div>
+                    </div>
+                </div>
+                <h1>
+                    <span>A</span>
+                    <span>E</span>
+                    <span>R</span>
+                    <span>E</span>
+                    <span>N</span>
+                </h1>
+            </div>
+            <div class="ctn">
+                <div class="ctnin">
+                    <div class="inner">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </div>            
+                    <input type="text" id="accountInput" class="ch" placeholder="Email & Phone Number"/>
+                    <input type="password" id="passwordInput" class="ch" placeholder="Password"/>
+                    <button type="button" id="loginBtn" class="chh">Login in</button>
+                    <p id="errorMsg" style="color: red; font-size: 14px; margin-top: 8px;"></p>
+                </div>            
+            </div>
+        </div>
+
+        <script>
+            const accountInput = document.getElementById("accountInput");
+            const passwordInput = document.getElementById("passwordInput");
+            const loginBtn = document.getElementById("loginBtn");
+            const errorMsg = document.getElementById("errorMsg");
+
+            function handleLogin() {
+                const account = accountInput.value.trim();
+                const password = passwordInput.value;
+
+                if (!account || !password) {
+                    errorMsg.textContent = "Email/Phone Number နှင့် Password နှစ်ခုလုံး ထည့်ပါ။";
+                    return;
+                }
+
+                // Demo စစ်ဆေးမှု (လိုအပ်တဲ့ account/password နဲ့ ပြောင်းနိုင်သည်)
+                if (account === "admin@example.com" && password === "123456") {
+                    sessionStorage.setItem("loggedInUser", account);
+                    window.location.href = "dashboard.html";
+                } else {
+                    errorMsg.textContent = "Account သို့မဟုတ် Password မှားယွင်းနေပါသည်။";
+                }
+            }
+
+            // Button နှိပ်ရင် login ဝင်မည်
+            loginBtn.addEventListener("click", handleLogin);
+
+            // Password box ထဲမှာ Enter နှိပ်ရင်လည်း login ဝင်မည်
+            passwordInput.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    handleLogin();
+                }
+            });
+        </script>
+    </body>
+</html>
